@@ -1,0 +1,21 @@
+{
+  "name": "ROXY V7 — Study Companion",
+  "short_name": "ROXY V7",
+  "description": "المكتبة الدراسية التفاعلية للثانوية العامة والبكالوريا المصرية 2026/2027 — علمي علوم وأدبي مع التأسيس والمراجعة المتباعدة",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ECEEF5",
+  "theme_color": "#007AFF",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

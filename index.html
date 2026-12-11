@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-track="science">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#007AFF" />
+  <meta name="description" content="ROXY V7 — مكتبة المناهج المصرية 2026/2027 بخريطة ذهنية ومراجعة تفاعلية.">
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ROXY V7" />
+  <title>ROXY V7 — المكتبة الدراسية المتكاملة 2026/2027</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./glass.css" />
+</head>
+<body>
+  <div id="toast" class="toast glass-sub"></div>
+
+  <div class="shell">
+    <header style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <h1 style="margin:0; font-size:26px; font-weight:700;">ROXY</h1>
+        <span id="track-header-badge" class="badge badge-curriculum">علمي علوم • 2027</span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button id="toggle-low-energy" class="btn btn-sm">طاقة منخفضة: إيقاف</button>
+        <button id="toggle-theme" class="btn btn-icon" aria-label="تبديل الوضع">🌗</button>
+      </div>
+    </header>
+
+    <!-- شريط التبديل الفوري بين علمي علوم وأدبي -->
+    <div class="track-switcher glass-panel" role="group" aria-label="اختيار الشعبة">
+      <button id="track-science-btn" class="track-btn active-science">🔬 شعبة علمي علوم</button>
+      <button id="track-arts-btn" class="track-btn">📚 الشعبة الأدبية (أدبي)</button>
+    </div>
+
+    <!-- 1. اليوم -->
+    <main id="view-today">
+      <div class="grid-2">
+        <div class="card kpi glass-panel" style="margin-bottom:0;">
+          <div class="muted">المتبقي حتى 15 يونيو 2027</div>
+          <div id="days-left" class="kpi-value num">— يوم</div>
+          <div id="current-phase" class="muted">—</div>
+        </div>
+        <div class="card kpi glass-panel" style="margin-bottom:0;">
+          <div class="muted">وقت اليوم (حد أقصى <span id="daily-cap-text" class="num">180 د</span>)</div>
+          <div id="minutes-kpi" class="kpi-value num">0 / 180 د</div>
+          <div class="bar-track"><div id="minutes-bar" class="bar-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <section class="card glass-panel" style="margin-top:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+          <span id="today-badge" class="badge badge-foundation">تأسيس</span>
+          <button id="next-lesson" class="btn btn-sm">تبديل الدرس</button>
+        </div>
+        <h2 id="today-title" style="margin:10px 0 4px; font-size:18px;">—</h2>
+        <div id="today-meta" class="muted">—</div>
+        <div id="today-prereq" class="prereq-note">—</div>
+        <div id="today-after" class="muted" style="margin-bottom:10px;">—</div>
+
+        <a id="today-link" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">▶ فتح أحدث شرح (2027)</a>
+
+        <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+          <button id="chk-watch" class="btn" style="justify-content:flex-start;">○ 30% مشاهدة وتدوين</button>
+          <button id="chk-summary" class="btn" style="justify-content:flex-start;">○ 20% ملخصي بأسلوبي</button>
+          <button id="chk-practice" class="btn" style="justify-content:flex-start;">○ 50% حل أسئلة وأخطاء</button>
+        </div>
+
+        <label style="display:block; margin-top:12px; font-size:12px; font-weight:600;">ملخصي وملاحظات الدرس:</label>
+        <textarea id="today-notes" placeholder="اكتب الفكرة والسبب والقانون أو الملاحظة بلغتك البسيطة..."></textarea>
+        <button id="save-notes" class="btn btn-sm">حفظ الملخص</button>
+      </section>
+
+      <section class="card glass-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:14px;">مؤقت الجلسة</strong>
+          <button id="timer-add15" class="btn btn-success btn-sm">+15 د منجزة</button>
+        </div>
+        <div id="timer-text" class="kpi-value num" style="text-align:center; font-size:32px; margin:10px 0;">45:00</div>
+        <div style="display:flex; gap:8px; justify-content:center;">
+          <button id="timer-start" class="btn btn-primary btn-sm">ابدأ</button>
+          <button id="timer-pause" class="btn btn-sm">إيقاف</button>
+        </div>
+      </section>
+
+      <section class="card glass-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong style="font-size:14px;">مراجعات مستحقة اليوم</strong>
+          <span id="due-badge" class="badge badge-review num">0</span>
+        </div>
+        <div id="due-list"></div>
+      </section>
+    </main>
+
+    <!-- 2. الأساسيات ومعاني الرموز -->
+    <main id="view-foundations" class="hidden">
+      <section class="card glass-panel">
+        <h2 style="margin:0 0 4px; font-size:18px;">الأساسيات ومعاني الرموز والمفاتيح</h2>
+        <div class="muted">مكتبة ثالثة ثانوي 2027 بالعربي المصري، بخرائط كبيرة ملونة لكل مادة. اختر الشعبة ثم افتح أي محور للتوسع.</div>
+      </section>
+      <section class="card glass-panel study-assistant">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <h2 style="margin:0;font-size:18px;">ROXY AI · مساعد المنهج المحلي</h2>
+          <span class="badge badge-foundation">يعمل من ملفات الموقع</span>
+        </div>
+        <p class="muted" style="margin:6px 0 10px;">اسأل عن قانون أو قاعدة أو مفهوم داخل الملخصات المضافة. الإجابة تعتمد على المصادر الموجودة بالموقع، بدون إرسال سؤالك إلى خادم خارجي.</p>
+        <form id="study-ai-form" class="study-ai-form">
+          <input id="study-ai-question" type="search" placeholder="مثال: اشرح قانون أوم أو قانون المعايرة..." autocomplete="off" />
+          <button class="btn btn-primary" type="submit">اسأل ROXY</button>
+        </form>
+        <div id="study-ai-answer" class="study-ai-answer muted" aria-live="polite">اكتب سؤالك وسأبحث في ملخصات الشعبة والمواد المشتركة.</div>
+        <div class="muted" style="font-size:11px;margin-top:8px;">ملاحظة: هذا مساعد بحث وشرح محلي بالمحتوى، وليس نموذج محادثة توليدي كاملًا؛ لا يخترع معلومة إذا لم يجدها في الملفات.</div>
+      </section>
+      <div class="section-title-row"><h2 class="section-title">خرائط المنهج الذهنية</h2></div>
+      <section class="card glass-panel mindmap-panel">
+        <p class="muted" style="margin:0 0 10px">خريطة تفاعلية تربط المادة بالأبواب والفصول والدروس، وتستخرج مفاتيح المراجعة من الملخصات المرفوعة.</p>
+        <div class="mindmap-tools">
+          <input id="mindmap-search" type="search" placeholder="ابحث داخل الخرائط: قانون أوم، الاتزان، النحو..." autocomplete="off" />
+          <button id="mindmap-expand" class="btn btn-sm">فتح الكل</button>
+          <button id="mindmap-collapse" class="btn btn-sm">طيّ الكل</button>
+        </div>
+        <div id="mindmap-root" class="mindmap-root" aria-live="polite"></div>
+      </section>
+      <div class="section-title-row"><h2 class="section-title">الملخصات الشاملة والقوانين</h2></div>
+      <div id="study-docs"></div>
+      <div class="section-title-row"><h2 class="section-title">الأساسيات ومعاني الرموز</h2></div>
+      <div id="symbol-chips" class="chips"></div>
+      <div id="symbols-list"></div>
+    </main>
+
+    <!-- 3. الأبواب والدروس -->
+    <main id="view-subjects" class="hidden">
+      <div id="subject-chips" class="chips"></div>
+      <section id="subject-card" class="card glass-panel"></section>
+      <div class="section-title-row">
+        <h2 class="section-title">أبواب وفصول ودروس المادة (2026/2027)</h2>
+      </div>
+      <div id="lessons-list"></div>
+      <section id="portal-box" class="card glass-panel"></section>
+    </main>
+
+    <!-- بكالوريا عبدو: مكتبة مستقلة لا تختلط بثالثة ثانوي -->
+    <main id="view-baccalaureate" class="hidden">
+      <section class="card glass-panel bac-hero">
+        <span class="badge badge-curriculum">قسم مستقل</span>
+        <h2 style="margin:8px 0 4px;font-size:20px;">بكالوريا عبدو</h2>
+        <p class="muted" style="margin:0;line-height:1.8;">الصف الثاني الثانوي • مسار الطب وعلوم الحياة. الخرائط هنا منفصلة تمامًا عن منهج ثالثة ثانوي، ومحتوى الفيزياء مبني على النقاط التي أرسلتها.</p>
+        <div class="bac-note">تنبيه المسار: وفق إعلان المواد، يختار الطالب في مسار الطب وعلوم الحياة الفيزياء أو الرياضيات، بينما العربية واللغة الأجنبية الأولى والتاريخ المصري مواد أساسية مشتركة. الثقافة المالية مادة غير مضافة للمجموع.</div>
+      </section>
+      <section class="card glass-panel mindmap-panel">
+        <div class="section-title-row"><h2 class="section-title">خرائط البكالوريا الذهنية</h2><span class="badge badge-foundation">الصف الثاني</span></div>
+        <div class="mindmap-tools">
+          <input id="bac-map-search" type="search" placeholder="ابحث داخل خرائط البكالوريا..." autocomplete="off" />
+          <button id="bac-map-expand" class="btn btn-sm">فتح الكل</button>
+          <button id="bac-map-collapse" class="btn btn-sm">طيّ الكل</button>
+        </div>
+        <div id="bac-mindmap-root" class="mindmap-root" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <!-- 4. الأخطاء -->
+    <main id="view-errors" class="hidden">
+      <section class="card glass-panel">
+        <h2 style="margin:0 0 6px; font-size:16px;">تسجيل سؤال خطأ</h2>
+        <label style="font-size:12px; font-weight:600; display:block;">المادة</label>
+        <select id="err-subject"></select>
+
+        <label style="font-size:12px; font-weight:600; display:block;">فكرة السؤال أو الدرس</label>
+        <input id="err-topic" type="text" placeholder="اكتب فكرة السؤال أو النقطة التي أخطأت فيها" />
+
+        <label style="font-size:12px; font-weight:600; display:block;">سبب الخطأ</label>
+        <select id="err-reason">
+          <option value="نقص تأسيس أو معنى رمز">نقص تأسيس أو معنى رمز</option>
+          <option value="قانون أو قاعدة غير مفهومة">قانون أو قاعدة غير مفهومة</option>
+          <option value="تسرع أو قراءة غير دقيقة">تسرع أو قراءة غير دقيقة</option>
+          <option value="حفظ دون فهم">حفظ دون فهم</option>
+        </select>
+
+        <button id="add-error-btn" class="btn btn-primary btn-sm">حفظ وجدولة المراجعة</button>
+      </section>
+
+      <div class="section-title-row">
+        <h2 class="section-title">الأخطاء النشطة</h2>
+        <span id="errors-count" class="badge badge-danger num">0</span>
+      </div>
+      <div id="errors-list"></div>
+    </main>
+
+    <!-- 5. التقرير والجدول وتثبيت التطبيق والإشعارات -->
+    <main id="view-report" class="hidden">
+      <section class="card glass-panel">
+        <h2 style="margin:0 0 6px; font-size:17px;">📲 تحميل وتثبيت التطبيق من جوجل (PWA)</h2>
+        <div id="pwa-install-hint" class="muted" style="margin-bottom:10px;">—</div>
+        <button id="pwa-install-btn" class="btn btn-primary btn-sm">⬇ تثبيت التطبيق الآن</button>
+      </section>
+
+      <section class="card glass-panel">
+        <h2 style="margin:0 0 6px; font-size:17px;">🔔 الإشعارات والتنبيهات (داخل وخارج التطبيق)</h2>
+        <div id="notif-status-text" class="muted" style="margin-bottom:10px;">—</div>
+        <div class="notif-banner" style="margin-bottom:10px;">
+          <button id="notif-toggle-btn" class="btn btn-primary btn-sm">تفعيل الإشعارات</button>
+          <button id="notif-test-btn" class="btn btn-sm">تجربة إشعار الآن</button>
+        </div>
+        <label style="font-size:12px; font-weight:600; display:block;">موعد التذكير اليومي بالمذاكرة:</label>
+        <input id="notif-time-input" type="time" value="17:00" />
+      </section>
+
+      <section class="card glass-panel">
+        <h2 style="margin:0 0 10px; font-size:17px;">ملخص الإنجاز والوقت</h2>
+        <div id="report-kpis" class="grid-2" style="margin-bottom:0;"></div>
+      </section>
+
+      <div class="section-title-row">
+        <h2 class="section-title">الجدول الأسبوعي (حد أقصى 180 د/يوم)</h2>
+      </div>
+      <div id="schedule-list"></div>
+
+      <section class="card glass-panel">
+        <h2 style="margin:0 0 8px; font-size:15px;">النسخ الاحتياطي والبيانات</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="export-btn" class="btn btn-sm">تصدير JSON</button>
+          <button id="import-btn" class="btn btn-sm">استيراد JSON</button>
+          <input id="import-input" type="file" accept="application/json" class="hidden" />
+          <button id="reset-btn" class="btn btn-danger btn-sm">إعادة ضبط</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="dock-holder" aria-label="التنقل">
+    <div class="dock glass-panel">
+      <button class="dock-btn active" data-tab="today">اليوم</button>
+      <button class="dock-btn" data-tab="foundations">ثالثة ثانوي</button>
+      <button class="dock-btn" data-tab="baccalaureate">بكالوريا</button>
+      <button class="dock-btn" data-tab="subjects">الأبواب</button>
+      <button class="dock-btn" data-tab="errors">الأخطاء</button>
+      <button class="dock-btn" data-tab="report">التقرير</button>
+    </div>
+  </nav>
+
+  <script src="./curriculum.js"></script>
+  <script src="./study-library.js"></script>
+  <script src="./mindmaps.js"></script>
+  <script src="./engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
